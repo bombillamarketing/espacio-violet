@@ -214,6 +214,14 @@ main{max-width:1240px;margin:0 auto;padding:12px 22px 80px}
 .campos input.error{border-color:#C98A95;background:#FBF0F1}
 .btn-whatsapp{width:100%;padding:15px 20px;font-size:15px}
 .btn-whatsapp svg{width:20px;height:20px}
+.btn-whatsapp[disabled]{background:var(--ciruela);color:var(--crema);opacity:.85;cursor:progress}
+.btn-whatsapp .girando{width:18px;height:18px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:girar .8s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+.aviso-carrito{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#F6E3E6;color:#7A3644;font-size:13.5px;line-height:1.45}
+.aviso-carrito b{font-weight:600}
+.ultimo-pedido{margin:18px 4px 0;padding:16px;border-radius:18px;background:var(--lavanda);color:var(--ciruela);font-size:14px;line-height:1.5;text-align:center}
+.ultimo-pedido b{font-weight:600}
+.ultimo-pedido a{display:inline-block;margin-top:10px;padding:9px 18px;border-radius:999px;background:var(--ciruela);color:var(--crema);text-decoration:none;font-weight:500}
 .nota-pie{font-size:12px;color:var(--suave);text-align:center;margin:0}
 
 /* ---------- aviso flotante ---------- */
@@ -398,6 +406,7 @@ main{max-width:1240px;margin:0 auto;padding:12px 22px 80px}
   </header>
   <div class="lista" id="lista"></div>
   <div class="pie-carrito" id="pieCarrito">
+    <div class="aviso-carrito" id="avisoCarrito" hidden></div>
     <div class="totales"><span class="n" id="nPrendas"></span><span class="t" id="total"></span></div>
     <div class="campos">
       <label class="ancho">Tu nombre *<input id="cNombre" autocomplete="name" placeholder="Nombre y apellido"></label>
@@ -409,23 +418,611 @@ main{max-width:1240px;margin:0 auto;padding:12px 22px 80px}
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.6 2.6 0 0 0-.8 1.9 4.5 4.5 0 0 0 1 2.4 10.3 10.3 0 0 0 4 3.5c1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.3-.2Z"/></svg>
       Enviar pedido por WhatsApp
     </button>
-    <p class="nota-pie">Una asesora te responderá para confirmar disponibilidad, pago y envío.</p>
+    <p class="nota-pie" id="notaPie">Al enviarlo, tus prendas quedan apartadas mientras una asesora te confirma pago y envío.</p>
   </div>
 </aside>
 
 <div class="toast" id="toast" role="status"><img src="assets/flor-crema.svg" alt=""><span id="toastTxt"></span></div>
 
-<script type="application/json" id="respaldo">{"productos":[{"id":"V001","disponible":true,"producto":"Top tejido Iris","categoria":"Blusas","descripcion":"Top sin mangas de tejido acanalado, suave y fresco para el día a día.","precio":16,"antes":null,"etiqueta":"Nuevo","foto":"fotos/top_iris.jpg","drive":"13wZCQlE2AIGSphP6ybNhACs67BV82oeN","orden":1},{"id":"V002","disponible":true,"producto":"Blusa Violeta hombros caídos","categoria":"Blusas","descripcion":"Blusa de punto ligero con escote barco y mangas recogidas.","precio":22,"antes":null,"etiqueta":null,"foto":"fotos/blusa_violeta.jpg","drive":"1jDC4PLYT-vZk2E4ZLjf1qB1cdc3wrclH","orden":2},{"id":"V003","disponible":true,"producto":"Camisa Nube anudada","categoria":"Blusas","descripcion":"Camisa de algodón con lazo al frente. Combina con faldas y jeans.","precio":20,"antes":null,"etiqueta":null,"foto":"fotos/blusa_nube.jpg","drive":"1-ffYwcK7hIBEaOErm5ZWcBX_58o56g9T","orden":3},{"id":"V004","disponible":true,"producto":"Camisa Lila de lino","categoria":"Blusas","descripcion":"Camisa oversize de lino con mangas amplias y caída suave.","precio":26,"antes":32,"etiqueta":"Oferta","foto":"fotos/camisa_lila.jpg","drive":"1RMBAGtl-Z1KOK3LIAxJ1n5njfpvz3cWm","orden":4},{"id":"V005","disponible":true,"producto":"Suéter Malva","categoria":"Blusas","descripcion":"Suéter tejido de hombros descubiertos, ideal para tardes frescas.","precio":28,"antes":null,"etiqueta":null,"foto":"fotos/sueter_malva.jpg","drive":"1KWSTO4unym1jCEeJKYqP-lzfA2XUk0Lv","orden":5},{"id":"V006","disponible":true,"producto":"Vestido Lunares Rosa","categoria":"Vestidos","descripcion":"Vestido midi cruzado con estampado de lunares y manga corta.","precio":34,"antes":null,"etiqueta":"Más vendido","foto":"fotos/vestido_lunares.jpg","drive":"1y6iz9bqy89B-eVykeVJ0wnok6z5VGEow","orden":6},{"id":"V007","disponible":true,"producto":"Vestido Lavanda","categoria":"Vestidos","descripcion":"Vestido corto de falda amplia con escote en V y tirantes anchos.","precio":32,"antes":null,"etiqueta":"Nuevo","foto":"fotos/vestido_lavanda.jpg","drive":"11ibFzfZnxDeQtBj0Ocu3zlHOdRWCg-Qf","orden":7},{"id":"V008","disponible":true,"producto":"Pantalón recto Arena","categoria":"Pantalones","descripcion":"Pantalón de tiro alto y corte recto, cómodo para la oficina.","precio":30,"antes":null,"etiqueta":null,"foto":"fotos/pantalon_arena.jpg","drive":"1uDnTMY3TSuyaKsjmrlQhHiej3a9O-bO2","orden":8},{"id":"V009","disponible":true,"producto":"Pantalón palazzo Floral","categoria":"Pantalones","descripcion":"Pantalón palazzo de tela fluida con estampado floral.","precio":32,"antes":38,"etiqueta":"Oferta","foto":"fotos/pantalon_floral.jpg","drive":"1QB5jmh8bvMSZY093rIN09nMciUUCCGfz","orden":9},{"id":"V010","disponible":true,"producto":"Conjunto tejido Crema","categoria":"Conjuntos","descripcion":"Suéter y pantalón de punto suave. Dos piezas.","precio":45,"antes":null,"etiqueta":"Nuevo","foto":"fotos/conjunto_crema.jpg","drive":"1DhePMeeFg5OtnjDrz8GNiitbm2u5oudE","orden":10},{"id":"V011","disponible":true,"producto":"Conjunto tejido Rosa","categoria":"Conjuntos","descripcion":"Suéter y pantalón de punto suave en rosa empolvado. Dos piezas.","precio":45,"antes":null,"etiqueta":null,"foto":"fotos/conjunto_rosa.jpg","drive":"1z8Hh1r5wBLN74DgBbQIexfRv34cAJylq","orden":11},{"id":"V012","disponible":true,"producto":"Conjunto Canela","categoria":"Conjuntos","descripcion":"Top y pantalón ancho de punto acanalado, cómodo y elegante.","precio":40,"antes":null,"etiqueta":"Últimas piezas","foto":"fotos/conjunto_canela.jpg","drive":"1wRyvhXxA30KGMOUyUuAfe0au2-U3A4YX","orden":12},{"id":"V013","disponible":true,"producto":"Conjunto sastre Arena","categoria":"Conjuntos","descripcion":"Blazer, chaleco y pantalón ancho de corte sastre. Tres piezas.","precio":55,"antes":null,"etiqueta":"Más vendido","foto":"fotos/conjunto_sastre.jpg","drive":"1_q1bG4baBH3-m3y-HvvsEYAb0Yrvg6uq","orden":13},{"id":"V014","disponible":true,"producto":"Falda plisada Rosa","categoria":"Faldas","descripcion":"Falda midi plisada con cintura elástica y caída suave.","precio":26,"antes":null,"etiqueta":null,"foto":"fotos/falda_plisada.jpg","drive":"1vXQFik5Bu8WyHHDcTIQMVxgEIpxI6bVU","orden":14},{"id":"V015","disponible":true,"producto":"Falda de tul Nube","categoria":"Faldas","descripcion":"Falda de tul en capas, romántica y ligera.","precio":28,"antes":null,"etiqueta":null,"foto":"fotos/falda_tul.jpg","drive":"15WUpEi2bf1Jj3bZf-sZjSSkzdqG_iRmA","orden":15},{"id":"V016","disponible":true,"producto":"Short de lino Arena","categoria":"Shorts","descripcion":"Short de tiro alto en lino con lazo a la cintura.","precio":18,"antes":null,"etiqueta":"Nuevo","foto":"fotos/short_lino.jpg","drive":"16RVpWY4A68FtErAtJPpbXuLO2H9tBNRF","orden":16},{"id":"V017","disponible":true,"producto":"Short a rayas","categoria":"Shorts","descripcion":"Short de lino a rayas con cinturón de tela.","precio":18,"antes":22,"etiqueta":"Oferta","foto":"fotos/short_rayas.jpg","drive":"1uRh6q-ho0yFwtB8NgyWsW-iRCm1A9nva","orden":17}],"tallas":["XS","S","M","L","XL","Única","6","8","10","12","14","16"],"inventario":[["V001","Lila",{"S":2,"L":1}],["V001","Salvia",{"M":3}],["V001","Crema",{"S":2,"M":2,"L":2}],["V002","Violeta",{"S":2,"M":3,"L":2,"XL":1}],["V002","Malva",{"M":2,"L":1}],["V002","Crema",{"S":1,"M":1}],["V003","Blanco",{"S":3,"M":3,"L":2}],["V003","Lavanda",{"M":2}],["V004","Lila",{"S":1,"M":2,"L":1}],["V004","Blanco",{"M":1,"L":1}],["V005","Malva",{"Única":4}],["V005","Rosa empolvado",{"Única":2}],["V005","Crema",{"Única":1}],["V006","Rosa",{"XS":1,"S":2,"M":2,"L":1}],["V006","Blanco",{"S":1,"M":1}],["V007","Lavanda",{"S":2,"M":2,"L":1}],["V007","Rosa empolvado",{"M":1}],["V007","Negro",{"S":1,"L":1}],["V008","Arena",{"6":1,"8":2,"10":2,"12":1,"14":1}],["V008","Negro",{"8":1,"10":2,"12":1}],["V008","Blanco",{"10":1}],["V009","Rosa",{"6":1,"8":1,"10":2}],["V009","Lila",{"8":1,"12":1}],["V010","Crema",{"S":2,"M":2,"L":1}],["V010","Gris perla",{"M":1,"L":1}],["V011","Rosa empolvado",{"S":1,"M":2,"L":1}],["V011","Crema",{"M":1}],["V012","Canela",{"S":1,"M":1}],["V012","Negro",{"M":1}],["V013","Arena",{"S":1,"M":2,"L":1}],["V013","Ciruela",{"M":1,"L":1}],["V014","Rosa",{"S":2,"M":2,"L":1}],["V014","Lila",{"S":1,"M":1}],["V014","Crema",{"M":1,"L":1}],["V015","Blanco",{"S":2,"M":2,"L":1}],["V015","Lila",{"M":1}],["V016","Arena",{"S":2,"M":3,"L":2}],["V016","Blanco",{"S":1,"M":2,"L":1}],["V016","Salvia",{"M":1}],["V017","Gris",{"S":0,"M":0,"L":0}],["V017","Lila",{"M":0}]],"ajustes":{"whatsapp":"584124767929","moneda":"$","nombre":"Violet","bienvenida":"Tu espacio para florecer","saludo":"Hola, Violet. Quiero hacer este pedido:","cierre":"Quedo atenta a la confirmación de disponibilidad, pago y envío.","instagram":""}}</script>
+<script type="application/json" id="respaldo">{
+ "productos": [
+  {
+   "id": "V001",
+   "disponible": true,
+   "producto": "Pijama de Navidad",
+   "categoria": "Pijama",
+   "descripcion": "Pijama estampada de navida tela de algon, talla unica que cubre desde una talla s a una XL",
+   "precio": 15.0,
+   "antes": null,
+   "etiqueta": "Más vendido",
+   "foto": "https://drive.google.com/file/d/10wuP9IeE3bJrXBfKEBJlxsL2G5PVmj9C/view",
+   "drive": "10wuP9IeE3bJrXBfKEBJlxsL2G5PVmj9C",
+   "orden": 1
+  },
+  {
+   "id": "V002",
+   "disponible": true,
+   "producto": "Pantalon Casual",
+   "categoria": "Pantalones",
+   "descripcion": "Pantalon casual con bolsillos, engomado en la parte de atras comodo",
+   "precio": 20.0,
+   "antes": null,
+   "etiqueta": null,
+   "foto": "https://drive.google.com/file/d/1ECJRnkpgGqmyKc-vQ5BJEjsmjyfKzX_x/view",
+   "drive": "1ECJRnkpgGqmyKc-vQ5BJEjsmjyfKzX_x",
+   "orden": 2
+  },
+  {
+   "id": "V003",
+   "disponible": true,
+   "producto": "Pantalon Barrel",
+   "categoria": "Pantalones",
+   "descripcion": "Pantalon casual con bolsillo",
+   "precio": 15.0,
+   "antes": null,
+   "etiqueta": "Nuevo",
+   "foto": "https://drive.google.com/file/d/1ALhoC6OfxAAPboBYqzbw4yPF1MBYLo8S/view",
+   "drive": "1ALhoC6OfxAAPboBYqzbw4yPF1MBYLo8S",
+   "orden": 3
+  },
+  {
+   "id": "V004",
+   "disponible": true,
+   "producto": "Shorts Casual",
+   "categoria": "Shorts",
+   "descripcion": "Short Casual con Bolsillo/ trae el cinturon",
+   "precio": 14.0,
+   "antes": null,
+   "etiqueta": "Nuevo",
+   "foto": "https://drive.google.com/file/d/1ZM6d4ClYWL46nRw-m3167evk06_c0P0e/view",
+   "drive": "1ZM6d4ClYWL46nRw-m3167evk06_c0P0e",
+   "orden": 4
+  },
+  {
+   "id": "V005",
+   "disponible": true,
+   "producto": "Conjunto Casual",
+   "categoria": "Conjuntos",
+   "descripcion": "Conjunto casual manga larga, tela suave, con elegante hevilla dorada",
+   "precio": 20.0,
+   "antes": null,
+   "etiqueta": null,
+   "foto": "https://drive.google.com/file/d/1QqKlpIgmacuLqEGcUb9kNJUNcOotzYlY/view",
+   "drive": "1QqKlpIgmacuLqEGcUb9kNJUNcOotzYlY",
+   "orden": 5
+  },
+  {
+   "id": "V006",
+   "disponible": true,
+   "producto": "Sueter de lunares",
+   "categoria": "Blusas",
+   "descripcion": "Sueter manga corta de tela suave con lunares",
+   "precio": 15.0,
+   "antes": null,
+   "etiqueta": "Más vendido",
+   "foto": "https://drive.google.com/file/d/1ipHnth0f55fBomJ7YXOcSFQcsgZYH6UO/view",
+   "drive": "1ipHnth0f55fBomJ7YXOcSFQcsgZYH6UO",
+   "orden": 6
+  },
+  {
+   "id": "V007",
+   "disponible": false,
+   "producto": "Blusa de hombreras",
+   "categoria": "Blusas",
+   "descripcion": "Blusa de hombreras con detalles plateados, tela de algodon",
+   "precio": 14.0,
+   "antes": null,
+   "etiqueta": "Últimas piezas",
+   "foto": "https://drive.google.com/file/d/1UgsFYtQm-X6_TfdatSWh9kIPQq3KOOb1/view",
+   "drive": "1UgsFYtQm-X6_TfdatSWh9kIPQq3KOOb1",
+   "orden": 7
+  },
+  {
+   "id": "V008",
+   "disponible": true,
+   "producto": "Franelas oversize",
+   "categoria": "Franela",
+   "descripcion": "Franelas oversize de algodon estampadas",
+   "precio": 10.0,
+   "antes": null,
+   "etiqueta": null,
+   "foto": "https://drive.google.com/file/d/15FmFDfNzt2agwKKC11882piTM6_BHiq9/view",
+   "drive": "15FmFDfNzt2agwKKC11882piTM6_BHiq9",
+   "orden": 8
+  },
+  {
+   "id": "V009",
+   "disponible": false,
+   "producto": "Chaleco Napoleon",
+   "categoria": "Chaleco",
+   "descripcion": "Chaleco Napoleaon de Jean con Cierre",
+   "precio": 27.0,
+   "antes": null,
+   "etiqueta": "Más vendido",
+   "foto": "https://drive.google.com/file/d/1tSoah7LCNuhTtr-lwomt30x71hXBm14j/view",
+   "drive": "1tSoah7LCNuhTtr-lwomt30x71hXBm14j",
+   "orden": 9
+  },
+  {
+   "id": "V010",
+   "disponible": true,
+   "producto": "Franela oversize estampada",
+   "categoria": "Franela",
+   "descripcion": "Franela oversize con estampado de corset",
+   "precio": 14.0,
+   "antes": null,
+   "etiqueta": "Nuevo",
+   "foto": "https://drive.google.com/file/d/1NgWqASEPfRw_JHV1IjD-xJ1MO82mV6QF/view",
+   "drive": "1NgWqASEPfRw_JHV1IjD-xJ1MO82mV6QF",
+   "orden": 10
+  },
+  {
+   "id": "V011",
+   "disponible": true,
+   "producto": "Franela oversize con encajee",
+   "categoria": "Franela",
+   "descripcion": "Franela oversize tela de algodon con encaje",
+   "precio": 10.0,
+   "antes": null,
+   "etiqueta": null,
+   "foto": "https://drive.google.com/file/d/1dqvaAzrIWG4DR6BU_CiLSLihgjDRamUz/view",
+   "drive": "1dqvaAzrIWG4DR6BU_CiLSLihgjDRamUz",
+   "orden": 11
+  },
+  {
+   "id": "V012",
+   "disponible": true,
+   "producto": "Camisa/Pullover",
+   "categoria": "Camisa",
+   "descripcion": "Camisa manga larga blanca con hermoso detalle en la manga y pullover, vienen separados para usar juntos o individual",
+   "precio": 20.0,
+   "antes": null,
+   "etiqueta": "Últimas piezas",
+   "foto": "https://drive.google.com/file/d/19rrFyN87zt8oo1oux82p4WVf94h7i4_H/view",
+   "drive": "19rrFyN87zt8oo1oux82p4WVf94h7i4_H",
+   "orden": 12
+  },
+  {
+   "id": "V013",
+   "disponible": true,
+   "producto": "Cardigan de Blonda",
+   "categoria": "Cardigan",
+   "descripcion": "Cardigan de blonda suave, largos y con abertura adelante",
+   "precio": 20.0,
+   "antes": null,
+   "etiqueta": "Más vendido",
+   "foto": "https://drive.google.com/file/d/1_zuBIQIzK969P-BaYvSAUuBTUkZK9Yda/view",
+   "drive": "1_zuBIQIzK969P-BaYvSAUuBTUkZK9Yda",
+   "orden": 13
+  },
+  {
+   "id": "V014",
+   "disponible": true,
+   "producto": "Blusas polka dots",
+   "categoria": "Blusas",
+   "descripcion": "Blusa negra de pepas blancas tela stretch",
+   "precio": 14.0,
+   "antes": null,
+   "etiqueta": null,
+   "foto": "https://drive.google.com/file/d/1_hiGeVUogbDvK07srjIRyw4VXuEmkV5-/view",
+   "drive": "1_hiGeVUogbDvK07srjIRyw4VXuEmkV5-",
+   "orden": 14
+  },
+  {
+   "id": "V015",
+   "disponible": true,
+   "producto": "Blusas polka dots",
+   "categoria": "Blusas",
+   "descripcion": "Blusa con corte asimetrico de pepas negras",
+   "precio": 12.0,
+   "antes": null,
+   "etiqueta": null,
+   "foto": "https://drive.google.com/file/d/19WH1ipAqkJgU_3uZSuL7JTWLCCTGRVvm/view",
+   "drive": "19WH1ipAqkJgU_3uZSuL7JTWLCCTGRVvm",
+   "orden": 15
+  },
+  {
+   "id": "V016",
+   "disponible": true,
+   "producto": "Body Fajero",
+   "categoria": "Bodys",
+   "descripcion": "Body fajero.",
+   "precio": 8.0,
+   "antes": null,
+   "etiqueta": "Últimas piezas",
+   "foto": "https://drive.google.com/file/d/1I2r-TsIVJq-8Ii-wpoy8G4HgOk03NHEW/view",
+   "drive": "1I2r-TsIVJq-8Ii-wpoy8G4HgOk03NHEW",
+   "orden": 16
+  },
+  {
+   "id": "V017",
+   "disponible": true,
+   "producto": "Body de encaje",
+   "categoria": "Bodys",
+   "descripcion": "Body de encaje.",
+   "precio": 10.0,
+   "antes": null,
+   "etiqueta": "Últimas piezas",
+   "foto": "https://drive.google.com/file/d/19YqLsM87ZzXOuz-PfF4p1XzEzZnme_rp/view",
+   "drive": "19YqLsM87ZzXOuz-PfF4p1XzEzZnme_rp",
+   "orden": 17
+  },
+  {
+   "id": "V018",
+   "disponible": true,
+   "producto": "Blusas corte princesa",
+   "categoria": "Blusas",
+   "descripcion": "Blusas corte princesa.",
+   "precio": 14.0,
+   "antes": null,
+   "etiqueta": null,
+   "foto": "https://drive.google.com/file/d/1_afIsGD3mtGOhBFNrH-fznEkNlu5DVWu/view",
+   "drive": "1_afIsGD3mtGOhBFNrH-fznEkNlu5DVWu",
+   "orden": 117
+  },
+  {
+   "id": "V019",
+   "disponible": false,
+   "producto": "Chaqueta Napoleon",
+   "categoria": "Chaqueta",
+   "descripcion": "Chaqueta napoleon con cierre.",
+   "precio": 25.0,
+   "antes": null,
+   "etiqueta": "Últimas piezas",
+   "foto": "https://drive.google.com/file/d/16PTDskHf7A_eWI-uEnulCXWcsIfmbtHn/view",
+   "drive": "16PTDskHf7A_eWI-uEnulCXWcsIfmbtHn",
+   "orden": 118
+  },
+  {
+   "id": "V020",
+   "disponible": true,
+   "producto": "Chaleco Napoleon",
+   "categoria": "Chaleco",
+   "descripcion": "Chaleco Napoleon con broches tipo gafetes",
+   "precio": 20.0,
+   "antes": null,
+   "etiqueta": null,
+   "foto": "https://drive.google.com/file/d/1yMLLSRxcNvtGceCsMDbPFD9uDgcOPPs-/view",
+   "drive": "1yMLLSRxcNvtGceCsMDbPFD9uDgcOPPs-",
+   "orden": 119
+  },
+  {
+   "id": "V021",
+   "disponible": true,
+   "producto": "Chaleco Napoleon",
+   "categoria": "Chaleco",
+   "descripcion": "Chaleco Napoleon con cierre sin mangas",
+   "precio": 25.0,
+   "antes": null,
+   "etiqueta": "Nuevo",
+   "foto": "https://drive.google.com/file/d/1ZAozF4A8Tnn_atoEY7iQNgn5ECCgp4KE/view",
+   "drive": "1ZAozF4A8Tnn_atoEY7iQNgn5ECCgp4KE",
+   "orden": 120
+  }
+ ],
+ "tallas": [
+  "XS",
+  "S",
+  "M",
+  "L",
+  "XL",
+  "Única",
+  "6",
+  "8",
+  "10",
+  "12",
+  "14",
+  "16"
+ ],
+ "inventario": [
+  [
+   "V001",
+   "Estampado",
+   {
+    "Única": 1
+   }
+  ],
+  [
+   "V002",
+   "Marron",
+   {
+    "M": 1,
+    "L": 1
+   }
+  ],
+  [
+   "V002",
+   "Negro",
+   {
+    "M": 1
+   }
+  ],
+  [
+   "V003",
+   "Blanco",
+   {
+    "M": 1,
+    "L": 1
+   }
+  ],
+  [
+   "V003",
+   "Negro",
+   {
+    "M": 1,
+    "L": 1
+   }
+  ],
+  [
+   "V003",
+   "Beige",
+   {
+    "M": 1,
+    "L": 1
+   }
+  ],
+  [
+   "V003",
+   "Marron",
+   {
+    "M": 1,
+    "L": 1
+   }
+  ],
+  [
+   "V004",
+   "Marron Chocolate",
+   {
+    "L": 1
+   }
+  ],
+  [
+   "V004",
+   "Marron",
+   {
+    "L": 1
+   }
+  ],
+  [
+   "V005",
+   "Verde Oliva",
+   {
+    "S": 1
+   }
+  ],
+  [
+   "V005",
+   "Beige",
+   {
+    "L": 1
+   }
+  ],
+  [
+   "V006",
+   "Gris",
+   {
+    "Única": 1
+   }
+  ],
+  [
+   "V007",
+   "Amarillo mantequilla",
+   {
+    "S": 1
+   }
+  ],
+  [
+   "V007",
+   "Azul",
+   {
+    "L": 1
+   }
+  ],
+  [
+   "V008",
+   "Blanco",
+   {
+    "Única": 1
+   }
+  ],
+  [
+   "V008",
+   "Amarillo mantequilla",
+   {
+    "Única": 2
+   }
+  ],
+  [
+   "V009",
+   "Jean azul",
+   {
+    "M": 1
+   }
+  ],
+  [
+   "V010",
+   "Blanco",
+   {
+    "Única": 1
+   }
+  ],
+  [
+   "V010",
+   "Negro",
+   {
+    "Única": 1
+   }
+  ],
+  [
+   "V011",
+   "Verde Navidad",
+   {
+    "Única": 1
+   }
+  ],
+  [
+   "V012",
+   "Blanco y negro",
+   {
+    "Única": 1
+   }
+  ],
+  [
+   "V012",
+   "Beige",
+   {
+    "Única": 1
+   }
+  ],
+  [
+   "V013",
+   "Blanco",
+   {
+    "Única": 1
+   }
+  ],
+  [
+   "V013",
+   "Azul Celeste",
+   {
+    "Única": 1
+   }
+  ],
+  [
+   "V014",
+   "Negra",
+   {
+    "Única": 1
+   }
+  ],
+  [
+   "V015",
+   "Negra",
+   {
+    "M": 1
+   }
+  ],
+  [
+   "V015",
+   "Amarillo mantequilla",
+   {
+    "L": 1
+   }
+  ],
+  [
+   "V016",
+   "Azul",
+   {
+    "S": 1
+   }
+  ],
+  [
+   "V016",
+   "Rosado",
+   {
+    "M": 1
+   }
+  ],
+  [
+   "V017",
+   "Negro",
+   {
+    "L": 1
+   }
+  ],
+  [
+   "V017",
+   "Blanco",
+   {
+    "M": 1
+   }
+  ],
+  [
+   "V018",
+   "Negro",
+   {
+    "L": 1
+   }
+  ],
+  [
+   "V018",
+   "Blanco",
+   {
+    "M": 1
+   }
+  ],
+  [
+   "V018",
+   "Beige",
+   {
+    "S": 1
+   }
+  ],
+  [
+   "V019",
+   "Vinotinto",
+   {
+    "Única": 1
+   }
+  ],
+  [
+   "V020",
+   "Negro",
+   {
+    "M": 1,
+    "L": 1
+   }
+  ],
+  [
+   "V020",
+   "Marron",
+   {
+    "M": 1,
+    "L": 1
+   }
+  ],
+  [
+   "V021",
+   "Verde",
+   {}
+  ],
+  [
+   "V021",
+   "Beige",
+   {
+    "Única": 1
+   }
+  ],
+  [
+   "V021",
+   "Vinotinto",
+   {
+    "Única": 1
+   }
+  ]
+ ],
+ "ajustes": {
+  "whatsapp": "584224767929",
+  "moneda": "$",
+  "nombre": "Violet",
+  "bienvenida": "Tu espacio para florecer",
+  "saludo": "Hola, Violet. Quiero hacer este pedido:",
+  "cierre": "Quedo atenta a la confirmación de disponibilidad, pago y envío.",
+  "instagram": "espacioviolet",
+  "horas": 24
+ }
+}</script>
 <script>
 /* ============================================================
    CONFIGURACIÓN · lo único que podrías cambiar aquí
    ============================================================ */
 const CONFIG = {
-  hojaId: "1hHuokbOrm1-KkQo4YMo6iuRg89MDltcPe8GasIGO1KU", // ID de la hoja de Google Sheets
+  api: "https://script.google.com/macros/s/AKfycbyKHZ3CjbAFfJ_VmgiZCQv--78cPJEV2dCww3UMdLzAqin7X2FfmOd-qySa2BkmswHs/exec",             // programa de Google (Apps Script) de la hoja: lee el catálogo y aparta prendas
+  hojaId: "1hHuokbOrm1-KkQo4YMo6iuRg89MDltcPe8GasIGO1KU", // ID de la hoja de Google Sheets (solo si no hay api)
   pestanaProductos: "Productos",
-  pestanaInventario: "Inventario",
+  pestanaInventario: "Disponible",
   pestanaAjustes: "Ajustes",
-  whatsapp: "584124767929",   // respaldo si la hoja no responde
+  whatsapp: "584224767929",   // respaldo si la hoja no responde
   instagram: "",              // usuario sin @; vacío = no se muestra (también se puede poner en la hoja, pestaña Ajustes)
   moneda: "$",
   poquito: 2,                 // desde cuántas unidades se avisa "quedan pocas"
@@ -552,6 +1149,7 @@ function leerAjustes(filas){
     else if (k.includes("bienvenida")) a.bienvenida = v;
     else if (k.includes("saludo")) a.saludo = v;
     else if (k.includes("cierre")) a.cierre = v;
+    else if (k.includes("horas") && k.includes("apartado")) a.horas = Math.max(1, numero(v) || 24);
     else if (k.includes("instagram")) a.instagram = v.replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/[/?#].*$/, "").trim();
   }
   return a;
@@ -566,8 +1164,18 @@ function usarRespaldo(){
   E.inventario = inv; E.ajustes = { ...respaldo.ajustes }; E.fuente = "respaldo";
 }
 let firma = "";
+function limpiasFilas(filas){ return (filas || []).map(f => f.map(c => String(c ?? ""))).filter(f => f.some(c => c.trim() !== "")); }
+async function leerApi(){
+  const r = await fetch(`${CONFIG.api}?t=${Date.now()}`, { cache: "no-store" });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const d = await r.json();
+  if (!d || !d.ok) throw new Error("La API no respondió bien");
+  return [limpiasFilas(d.productos), limpiasFilas(d.inventario), d.ajustes ? limpiasFilas(d.ajustes) : null];
+}
+const usaApi = () => /^https:\/\/script\.google(usercontent)?\.com\//.test(CONFIG.api || "");
 async function leerHoja(){
-  const [p, i, a] = await Promise.all([leerPestana(CONFIG.pestanaProductos), leerPestana(CONFIG.pestanaInventario), leerPestana(CONFIG.pestanaAjustes).catch(() => null)]);
+  const [p, i, a] = usaApi() ? await leerApi()
+    : await Promise.all([leerPestana(CONFIG.pestanaProductos), leerPestana(CONFIG.pestanaInventario), leerPestana(CONFIG.pestanaAjustes).catch(() => null)]);
   const productos = leerProductos(p);
   if (!productos.length) throw new Error("La hoja no tiene productos");
   return { firma: JSON.stringify([p, i, a]), productos, inventario: leerInventario(i), ajustes: { ...respaldo.ajustes, ...(a ? leerAjustes(a) : {}) } };
@@ -765,7 +1373,10 @@ function pintarOpciones(){
 /* ---------- carrito ---------- */
 const CLAVE = "violet_pedido_v1";
 function guardar(){ try { localStorage.setItem(CLAVE, JSON.stringify(E.carrito)); } catch (e) {} }
-function recuperar(){ try { E.carrito = JSON.parse(localStorage.getItem(CLAVE) || "[]") || []; } catch (e) { E.carrito = []; } }
+function recuperar(){
+  try { E.carrito = JSON.parse(localStorage.getItem(CLAVE) || "[]") || []; } catch (e) { E.carrito = []; }
+  try { E.ultimo = JSON.parse(localStorage.getItem("violet_ultimo_v1") || "null"); } catch (e) { E.ultimo = null; }
+}
 function ajustarCarrito(){
   E.carrito = E.carrito.filter(l => {
     const p = E.productos.find(x => x.id === l.id && x.disponible);
@@ -796,7 +1407,12 @@ function pintarCarrito(latir){
   $("#total").textContent = precio(total);
   $("#pieCarrito").style.display = n ? "" : "none";
   const lista = $("#lista");
-  if (!n){ lista.innerHTML = `<div class="vacio-carrito"><img src="assets/ramita.svg" alt="">Tu pedido está vacío.<br>Elige una prenda para empezar.</div>`; return; }
+  if (!n){
+    const u = E.ultimo && (Date.now() - E.ultimo.t) < (E.ultimo.horas || 24) * 3600e3 ? E.ultimo : null;
+    lista.innerHTML = (u ? `<div class="ultimo-pedido">Tu pedido <b>${esc(u.codigo)}</b> quedó apartado.<br>¿No se abrió WhatsApp o no lo enviaste?<br><a href="${esc(u.url)}" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>` : "")
+      + `<div class="vacio-carrito"><img src="assets/ramita.svg" alt="">Tu pedido está vacío.<br>Elige una prenda para empezar.</div>`;
+    return;
+  }
   lista.innerHTML = E.carrito.map((l, i) => {
     const hay = stock(l.id, l.color, l.talla);
     return `<div class="item" data-i="${i}">
@@ -823,10 +1439,11 @@ function cerrarCarrito(){
   if (!$("#ventana").classList.contains("abierta")){ $("#velo").classList.remove("abierto"); document.body.style.overflow = ""; }
   if (ultimoFoco) ultimoFoco.focus({ preventScroll: true });
 }
-function mensaje(){
+function mensaje(codigo, horas){
   const a = E.ajustes;
   const nombre = $("#cNombre").value.trim(), zona = $("#cZona").value.trim(), entrega = $("#cEntrega").value, nota = $("#cNota").value.trim();
   const lineas = [a.saludo || "Hola, quiero hacer este pedido:", ""];
+  if (codigo) lineas.push(`Pedido ${codigo} (apartado por ${horas || a.horas || 24} h)`, "");
   E.carrito.forEach((l, i) => {
     lineas.push(`${i + 1}. ${l.producto} (${l.id})`);
     lineas.push(`   Color: ${l.color} · Talla: ${l.talla}`);
@@ -841,13 +1458,66 @@ function mensaje(){
   if (a.cierre) lineas.push("", a.cierre);
   return lineas.join("\n");
 }
-function enviar(){
+let enviando = false;
+function avisoCarrito(html){ const b = $("#avisoCarrito"); if (!html){ b.hidden = true; b.innerHTML = ""; return; } b.innerHTML = html; b.hidden = false; }
+function abrirWa(url, ventana){
+  if (ventana && !ventana.closed){ try { ventana.location.href = url; return; } catch (e) {} }
+  const w = window.open(url, "_blank", "noopener");
+  if (!w) location.href = url;
+}
+async function enviar(){
   const campo = $("#cNombre");
   if (!campo.value.trim()){ campo.classList.add("error"); campo.focus(); aviso("Escribe tu nombre para enviar el pedido"); return; }
   campo.classList.remove("error");
+  if (enviando || !E.carrito.length) return;
+  avisoCarrito("");
   const numeroWa = (E.ajustes.whatsapp || CONFIG.whatsapp).replace(/\D/g, "");
-  const url = `https://wa.me/${numeroWa}?text=${encodeURIComponent(mensaje())}`;
-  window.open(url, "_blank", "noopener");
+  if (!usaApi()){ abrirWa(`https://wa.me/${numeroWa}?text=${encodeURIComponent(mensaje())}`); return; }
+
+  enviando = true;
+  const boton = $("#enviar"), antes = boton.innerHTML;
+  boton.disabled = true; boton.innerHTML = `<span class="girando" aria-hidden="true"></span> Apartando tus prendas…`;
+  // la pestaña de WhatsApp se abre en el mismo toque para que el navegador no la bloquee
+  let ventana = null;
+  try {
+    ventana = window.open("", "_blank");
+    if (ventana){ ventana.opener = null; ventana.document.title = "Abriendo WhatsApp…"; ventana.document.body.innerHTML = '<p style="font:16px system-ui;text-align:center;margin-top:40vh;color:#4A2545">Apartando tus prendas y abriendo WhatsApp…</p>'; }
+  } catch (e) {}
+  let r = null;
+  try {
+    const res = await fetch(CONFIG.api, {
+      method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ accion: "apartar", nombre: campo.value.trim(), zona: $("#cZona").value.trim(), entrega: $("#cEntrega").value, nota: $("#cNota").value.trim(),
+        items: E.carrito.map(l => ({ id: l.id, color: l.color, talla: l.talla, cant: l.cant })) })
+    });
+    r = await res.json();
+  } catch (e) { r = null; }
+  enviando = false; boton.disabled = false; boton.innerHTML = antes;
+
+  if (r && r.ok){
+    const url = `https://wa.me/${numeroWa}?text=${encodeURIComponent(mensaje(r.codigo, r.horas))}`;
+    abrirWa(url, ventana);
+    E.ultimo = { codigo: r.codigo, url, horas: r.horas, t: Date.now() };
+    try { localStorage.setItem("violet_ultimo_v1", JSON.stringify(E.ultimo)); } catch (e) {}
+    E.carrito = []; guardar(); pintarCarrito();
+    aviso(`¡Listo! Tu pedido ${r.codigo} quedó apartado.`);
+    setTimeout(() => refrescar(true), 400);
+    return;
+  }
+  if (r && r.agotados && r.agotados.length){
+    if (ventana) try { ventana.close(); } catch (e) {}
+    const nombres = r.agotados.map(a => {
+      const l = E.carrito.find(x => x.id.toLowerCase() === a.id && x.color.trim().toLowerCase() === a.color && String(x.talla).trim().toLowerCase() === a.talla);
+      const n = l ? `${esc(l.producto)} · ${esc(l.color)} · ${esc(l.talla)}` : esc(`${a.id} · ${a.color} · ${a.talla}`);
+      return a.disponible > 0 ? `<b>${n}</b> (solo queda${a.disponible > 1 ? "n" : ""} ${a.disponible})` : `<b>${n}</b>`;
+    });
+    await refrescar(true);
+    ajustarCarrito(); pintarCarrito();
+    avisoCarrito(`Lo sentimos, mientras armabas tu pedido otra clienta apartó: ${nombres.join(", ")}. Ya ajustamos tu pedido; revísalo y vuelve a enviarlo.`);
+    return;
+  }
+  // si el apartado no responde, el pedido igual se envía por WhatsApp (sin código)
+  abrirWa(`https://wa.me/${numeroWa}?text=${encodeURIComponent(mensaje())}`, ventana);
 }
 
 /* ---------- aviso flotante ---------- */
@@ -927,6 +1597,7 @@ $("#cNombre").addEventListener("input", e => e.target.classList.remove("error"))
 function aplicarAjustes(){
   const a = E.ajustes;
   if (a.bienvenida){ $("#lemaPie").textContent = a.bienvenida; }
+  $("#notaPie").textContent = usaApi() ? `Al enviarlo, tus prendas quedan apartadas por ${a.horas || 24} h mientras una asesora te confirma pago y envío.` : "Una asesora te responderá para confirmar disponibilidad, pago y envío.";
   $("#whatsPie").href = `https://wa.me/${(a.whatsapp || CONFIG.whatsapp).replace(/\D/g, "")}`;
   const ig = (a.instagram || CONFIG.instagram || "").trim();
   if (ig){
@@ -938,8 +1609,8 @@ function aplicarAjustes(){
 
 /* ---------- actualización automática desde la hoja ---------- */
 let revisando = false;
-async function refrescar(){
-  if (document.hidden || revisando) return;
+async function refrescar(forzar){
+  if (revisando || (document.hidden && forzar !== true)) return;
   revisando = true;
   try {
     const d = await leerHoja();
